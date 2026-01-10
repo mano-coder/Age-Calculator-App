@@ -51,6 +51,7 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  position: relative;
 }
 
 .form-container {
@@ -116,7 +117,28 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+/* 1. Change the Label to Red */
+.input-group.error label {
+  color: var(--red-400);
+}
 
+/* 2. Change the Input Border to Red */
+.input-group.error input {
+  border-color: var(--red-400);
+}
+.input-group.error input:focus {
+  border-color: var(--red-400); /* Keeps it red even when clicking */
+}
+/* 3. Style the Error Message Text */
+.error-msg {
+  color: var(--red-400);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 0.5rem;
+  min-height: 1.5rem; /* Prevents the card from jumping when text appears */
+  display: block;
+}
 .divider-container {
   display: flex;
   align-items: center;
