@@ -63,6 +63,7 @@ body {
 }
 #results h1 {
   font-size: 6.5rem; /* Large impact numbers */
+  font-size: clamp(3rem, 10vw, 6rem);
   font-weight: 800; /* Use the ExtraBold you imported */
   font-style: italic;
   line-height: 1.1;
@@ -88,7 +89,7 @@ body {
 }
 
 .input-group label {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 10vw, 1.5rem);
   text-transform: uppercase;
   letter-spacing: 0.3rem;
   color: var(--grey-500);
@@ -99,7 +100,7 @@ body {
 input {
   width: 100%;
   padding: 1.2rem 2rem;
-  font-size: 2.4rem;
+  font-size: clamp(0.8rem, 10vw, 2.2rem);
   font-family: inherit;
   font-weight: 700;
   border: 1px solid var(--grey-200);
@@ -181,4 +182,87 @@ input::-webkit-inner-spin-button {
 
 .attribution a {
   color: var(--purple-500);
+}
+
+@media (max-width: 600px) {
+  .input-row {
+    gap: 1.2rem;
+  }
+  .input-group label {
+    font-size: 1.2rem;
+  }
+  input {
+    padding: 0.8rem 1rem;
+    font-size: 1.4rem;
+  }
+  .divider-container {
+    display: flex;
+    justify-content: center; /* Move button to center */
+    position: relative;
+  }
+
+  .line {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    z-index: 1; /* Line stays behind the button */
+    border-top: 2px solid #dbdbdb; /* Light grey color from design */
+  }
+
+  .submit-btn {
+    width: 64px; /* Slightly smaller button for mobile */
+    height: 64px;
+    z-index: 2;
+  }
+  /* 1. Adjust the Container */
+  .form-container {
+    padding: 4rem 2.4rem; /* Less side padding on small screens */
+    border-radius: 2rem 2rem 10rem 2rem; /* Reduce the bottom-right curve */
+  }
+
+  /* 2. Tighten the Input Row */
+  .input-row {
+    gap: 1.6rem;
+    margin-bottom: 0; /* Let the divider-container handle spacing */
+  }
+
+  /* 3. CENTER THE BUTTON */
+  .divider-container {
+    justify-content: center; /* Centers the button horizontally */
+    margin: 2rem 0; /* Increase space because button is now centered on the line */
+  }
+
+  .submit-btn {
+    position: static; /* Removes the "right: 0" from desktop */
+    width: 6.4rem;
+    height: 6.4rem;
+  }
+
+  .submit-btn img {
+    width: 2.4rem; /* Scale down the icon slightly */
+  }
+  #results h1 {
+    font-size: 4.8rem;
+    line-height: 1; /* Tighten line height to keep it compact */
+  }
+}
+
+@media (max-width: 375px) {
+  .form-container {
+    padding: 4rem 1.5rem; /* Further reduce padding to save horizontal space */
+  }
+
+  .input-row {
+    gap: 0.8rem; /* Minimal gap between inputs */
+  }
+
+  .input-group {
+    /* Allow inputs to shrink but keep them proportional */
+    flex: 1;
+  }
+
+  input {
+    padding: 1rem 0.8rem; /* Narrower internal padding */
+    font-size: 1.6rem; /* Ensure the 4-digit year fits */
+  }
 }
