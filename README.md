@@ -36,11 +36,6 @@ Users should be able to:
 
 ![](./assets/images/screenshot.png)
 
-### Links
-
-- Solution URL: [Add your GitHub repository URL here]
-- Live Site URL: [Add your live site URL here, e.g., GitHub Pages or Vercel]
-
 ## My process
 
 ### Built with
